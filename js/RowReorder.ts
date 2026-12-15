@@ -198,7 +198,9 @@ export default class RowReorder {
 		// Need to pass the nodes through DOM to get them in document order,
 		// not what DataTables thinks it is, since we have been altering the
 		// order
-		var nodes = Dom.s(dt.rows({ page: 'current' }).nodes().toArray());
+		var nodes = Dom.s(
+			dt.rows({ page: 'current' }).nodes().toArray()
+		).sort();
 		var middles = nodes.mapTo(node => {
 			var top = Dom.s(node).position().top - headerHeight;
 
