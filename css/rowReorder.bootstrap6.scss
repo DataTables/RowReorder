@@ -1,0 +1,7 @@
+@use 'defaults.scss';
+@use 'shared.scss';
+
+:root {
+	--dtrr-move_outline-color: var(--bs-primary-base);
+	--dtrr-moved_outline-color: var(--bs-secondary-base);
+}
