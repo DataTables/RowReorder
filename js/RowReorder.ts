@@ -100,9 +100,9 @@ export default class RowReorder {
 		this.dom = {
 			clone: null,
 			cloneParent: null,
-			dtScroll: Dom
-				.s(this.s.dt.table().container())
-				.find('div.dt-scroll-body'),
+			dtScroll: Dom.s(this.s.dt.table().container()).find(
+				'div.dt-scroll-body'
+			),
 			target: new Dom()
 		};
 
@@ -190,17 +190,14 @@ export default class RowReorder {
 		// Frustratingly, if we add `position:relative` to the tbody, the
 		// position is still relatively to the parent. So we need to adjust
 		// for that
-		var headerHeight = Dom
-			.s(dt.table().node())
+		var headerHeight = Dom.s(dt.table().node())
 			.find('thead')
 			.height('outer');
 
 		// Need to pass the nodes through DOM to get them in document order,
 		// not what DataTables thinks it is, since we have been altering the
 		// order
-		var nodes = Dom.s(
-			dt.rows({ page: 'current' }).nodes().toArray()
-		).sort();
+		var nodes = dt.rows({ page: 'current' }).nodes().toDom().sort();
 		var middles = nodes.mapTo(node => {
 			var top = Dom.s(node).position().top - headerHeight;
 
@@ -221,8 +218,7 @@ export default class RowReorder {
 	 */
 	private _clone(target: Dom) {
 		var dt = this.s.dt;
-		var clone = Dom
-			.s(dt.table().node())
+		var clone = Dom.s(dt.table().node())
 			.clone(false)
 			.classAdd('dt-rowReorder-float')
 			.append(Dom.c('tbody').append(target.clone(true)));
@@ -247,8 +243,7 @@ export default class RowReorder {
 				el.style.width = sizes[i] + 'px';
 			});
 
-		var cloneParent = Dom
-			.c('div')
+		var cloneParent = Dom.c('div')
 			.classAdd('dt-rowReorder-float-parent')
 			.width(scrollWidth)
 			.append(clone)
@@ -349,9 +344,9 @@ export default class RowReorder {
 		start.left = this._eventToPage(e, 'X');
 		start.offsetTop = offset.top;
 		start.offsetLeft = offset.left;
-		start.nodes = Dom
-			.s(dt.rows({ page: 'current' }).nodes().toArray())
-			.get();
+		start.nodes = Dom.s(
+			dt.rows({ page: 'current' }).nodes().toArray()
+		).get();
 
 		this._cachePositions();
 		this._clone(target);
@@ -480,8 +475,7 @@ export default class RowReorder {
 
 		// Calculate the difference
 		var startNodes = this.s.start.nodes;
-		var endNodes = Dom
-			.s(dt.rows({ page: 'current' }).nodes().toArray())
+		var endNodes = Dom.s(dt.rows({ page: 'current' }).nodes().toArray())
 			.sort()
 			.get();
 		var idDiff: Record<string, string> = {};
@@ -608,9 +602,9 @@ export default class RowReorder {
 
 		// Perform the DOM shuffle if it has changed from last time
 		if (this.s.lastInsert === null || this.s.lastInsert !== insertPoint) {
-			var nodes = Dom
-				.s(dt.rows({ page: 'current' }).nodes().toArray())
-				.get();
+			var nodes = Dom.s(
+				dt.rows({ page: 'current' }).nodes().toArray()
+			).get();
 			var insertPlacement = '';
 
 			if (insertPoint > this.s.lastInsert) {
@@ -819,8 +813,7 @@ export default class RowReorder {
 		var dt = this.s.dt;
 		var nodes = Dom.s(dt.rows({ page: 'current' }).nodes().toArray()).get();
 		var rowIndex = -1;
-		var headerHeight = Dom
-			.s(dt.table().node())
+		var headerHeight = Dom.s(dt.table().node())
 			.find('thead')
 			.height('outer');
 
